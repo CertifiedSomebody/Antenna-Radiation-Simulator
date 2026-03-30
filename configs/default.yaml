@@ -1,0 +1,160 @@
+# ============================================================
+# Antenna Radiation Pattern Simulator - Default Configuration
+# ============================================================
+
+project:
+  name: "Antenna Radiation Simulator"
+  version: "1.0.0"
+  author: "Your Name"
+  debug: false
+
+# ============================================================
+# Simulation Parameters
+# ============================================================
+
+simulation:
+  enabled: true
+  resolution: 1000              # Number of angular samples
+  normalize: true              # Normalize output pattern
+  scale: "linear"              # linear | log
+  dynamic_update: true         # GUI live update
+  export_enabled: true         # Allow exporting plots
+
+# ============================================================
+# Antenna Configuration
+# ============================================================
+
+antenna:
+  type: "dipole"               # dipole | isotropic | directional | array
+  frequency: 2.4e9            # Hz (WiFi default)
+  wavelength: null            # Auto-calculated if null
+  gain: 1.0                   # Base gain multiplier
+  polarization: "linear"      # linear | circular
+
+# ============================================================
+# Dipole Settings
+# ============================================================
+
+dipole:
+  length: 0.5                 # In wavelengths (lambda/2 typical)
+  orientation: "vertical"     # vertical | horizontal
+
+# ============================================================
+# Directional Antenna Settings
+# ============================================================
+
+directional:
+  exponent: 4                 # Controls beam sharpness
+  front_to_back_ratio: 10     # dB
+
+# ============================================================
+# Array / Beamforming Settings
+# ============================================================
+
+array:
+  enabled: false
+  elements: 8                 # Number of antenna elements
+  spacing: 0.5                # In wavelengths
+  geometry: "linear"          # linear | circular
+  progressive_phase: 0.0      # Phase shift between elements (radians)
+
+beamforming:
+  enabled: true
+  steering_angle_deg: 0       # Beam direction
+  dynamic_steering: true      # Allow GUI control
+  phase_precision: 0.01
+
+# ============================================================
+# Field & Physics Settings
+# ============================================================
+
+field:
+  medium: "free_space"        # free_space | custom
+  permittivity: 8.854e-12     # Vacuum permittivity
+  permeability: 1.2566e-6     # Vacuum permeability
+  impedance: 377              # Free space impedance (Ohms)
+
+# ============================================================
+# Visualization Settings
+# ============================================================
+
+visualization:
+  mode: "polar"               # polar | cartesian | 3d
+  theme: "dark"               # dark | light
+  show_grid: true
+  show_legend: true
+  line_width: 2.0
+
+  colors:
+    primary: "#00FFAA"
+    secondary: "#FF4081"
+    background: "#121212"
+
+  polar:
+    radial_ticks: 5
+    angular_ticks: 12
+
+  cartesian:
+    x_label: "Angle (rad)"
+    y_label: "Magnitude"
+
+  surface_3d:
+    enabled: false
+    colormap: "viridis"
+    resolution: 100
+
+# ============================================================
+# GUI Settings
+# ============================================================
+
+gui:
+  title: "Antenna Radiation Simulator"
+  width: 1200
+  height: 800
+  resizable: true
+  fullscreen: false
+
+  refresh_rate_ms: 100
+  enable_animations: true
+
+  controls:
+    enable_sliders: true
+    enable_dropdowns: true
+    enable_live_update: true
+
+# ============================================================
+# Logging & Debugging
+# ============================================================
+
+logging:
+  enabled: true
+  level: "INFO"               # DEBUG | INFO | WARNING | ERROR
+  log_to_file: true
+  file_path: "logs/simulator.log"
+
+# ============================================================
+# Export Settings
+# ============================================================
+
+export:
+  save_plots: true
+  format: "png"               # png | jpg | svg
+  dpi: 300
+  directory: "exports/"
+
+# ============================================================
+# Presets (for quick switching)
+# ============================================================
+
+presets:
+  wifi:
+    frequency: 2.4e9
+    antenna: "dipole"
+
+  radar:
+    frequency: 10e9
+    antenna: "directional"
+
+  satellite:
+    frequency: 12e9
+    antenna: "array"
